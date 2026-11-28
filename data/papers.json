@@ -1,5 +1,38 @@
 [
   {
+    "id": "0660fc91-5325-4696-b358-722cff24e536",
+    "title": "Audible World Models: Spatially Aware Sound Generation for 3D Worlds",
+    "authors": "Duowen Chen, Jinjin He, Gouthaman KV, Sandeep Bangalore Venkatesh, Bo Zhu",
+    "year": 2026,
+    "venue": "NeurIPS",
+    "url": "https://arxiv.org/abs/2609.38444",
+    "pdfUrl": "https://arxiv.org/pdf/2609.38444.pdf",
+    "sourceCodeUrl": "",
+    "folderId": "2c657fec-269c-4686-9926-71cecd167750",
+    "status": "finished",
+    "readDate": "2026-11-28",
+    "tags": [
+      "audio",
+      "world model",
+      "agent",
+      "multimodal",
+      "AIGC",
+      "NIPS"
+    ],
+    "summary": "该论文提出了Audible World Models框架，通过将声音与生成的3D世界状态显式关联，实现了空间感知的声音生成。系统从文本提示构建全景3D代理，分离语义层并合成干音频，最后通过几何声学传播渲染与听者运动相关的空间音频。实验表明，该方法在80个生成场景中显著提升了空间一致性，同时保持了良好的语义对齐。",
+    "notes": "省流：\n免训练的 agent 协同方法。先用 agent 识别发声物体和环境区域，再结合分割、深度估计与三维重建获得 mask 和几何信息（Stage 1~6）；然后把声音标签转成干声音频，并将声源绑定到三维场景中（Stage 7~8）；最后由 agent 估计声学参数，通过几何声学模拟，根据声源位置和听者轨迹渲染空间音频（Stage 9~11）。",
+    "knowledgePoints": [],
+    "updatedAt": "2026-11-28T14:23:41.344Z",
+    "illustrations": [
+      {
+        "id": "f9797e33-d136-4c62-beb2-b5f5da45cf3f",
+        "title": "Overview of the proposed Audible World Models pipeline",
+        "imagePath": "data/illustrations/0660fc91-5325-4696-b358-722cff24e536/f9797e33-d136-4c62-beb2-b5f5da45cf3f.png"
+      }
+    ],
+    "createdAt": "2026-11-28T14:23:41.345Z"
+  },
+  {
     "id": "7785ab92-c827-46bc-b11a-0e39711f5d9a",
     "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
     "authors": "Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Mingchuan Zhang, Y.K. Li, Y. Wu, Daya Guo",
