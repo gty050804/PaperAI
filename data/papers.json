@@ -1,5 +1,38 @@
 [
   {
+    "id": "4a75e155-00d6-44af-bea4-1ac2860bddf6",
+    "title": "Tora3: Trajectory-Guided Audio-Video Generation with Physical Coherence",
+    "authors": "Junchao Liao, Zhenghao Zhang, Xiangyu Meng, Litao Li, Ziying Zhang, Siyu Zhu, Long Qin, Weizhi Wang",
+    "year": 2026,
+    "venue": "",
+    "url": "https://arxiv.org/abs/2604.09057v2",
+    "pdfUrl": "https://arxiv.org/pdf/2604.09057v2.pdf",
+    "sourceCodeUrl": "",
+    "folderId": "2c657fec-269c-4686-9926-71cecd167750",
+    "status": "finished",
+    "readDate": "2026-12-02",
+    "tags": [
+      "audio",
+      "trajectory",
+      "AIGC",
+      "world model",
+      "audio-video",
+      "diffuison model"
+    ],
+    "summary": "Tora3提出了一种基于轨迹引导的音视频生成框架，通过将物体轨迹作为共享的运动先验，联合指导视觉运动和声学事件生成，显著提升了生成内容的物理一致性。该方法设计了轨迹对齐的运动表示、基于二阶运动状态的声学对齐模块以及混合流匹配机制，在保持轨迹保真度的同时改善了运动-声音同步效果。",
+    "notes": "省流：\n用 SAM2 分割首帧对象、以对象质心初始化 CoTracker3 进行点轨迹追踪，得到轨迹标注；然后把轨迹作为共享的运动先验注入 Diffusion Model——视频分支按轨迹搬运首帧 latent 特征，音频分支用轨迹导出的运动学特征做交叉注意力——一起训练，最后生成带有轨迹先验的音视频。",
+    "knowledgePoints": [],
+    "updatedAt": "2026-12-02T12:39:00.177Z",
+    "illustrations": [
+      {
+        "id": "677d2787-9474-482e-9cb6-53abaeed0d63",
+        "title": "The overall architecture of Tora3",
+        "imagePath": "data/illustrations/4a75e155-00d6-44af-bea4-1ac2860bddf6/677d2787-9474-482e-9cb6-53abaeed0d63.png"
+      }
+    ],
+    "createdAt": "2026-12-02T12:39:00.178Z"
+  },
+  {
     "id": "0660fc91-5325-4696-b358-722cff24e536",
     "title": "Audible World Models: Spatially Aware Sound Generation for 3D Worlds",
     "authors": "Duowen Chen, Jinjin He, Gouthaman KV, Sandeep Bangalore Venkatesh, Bo Zhu",
