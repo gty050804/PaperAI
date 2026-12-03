@@ -1,5 +1,36 @@
 [
   {
+    "id": "11d1ca10-f4bf-461a-95a8-c5874e54eefb",
+    "title": "A PLAUSIBLE FUTURE IS NOT A CAUSAL FUTURE: CAN VIDEO MODELS GENERATE HOW THE WORLD UNFOLDS?",
+    "authors": "Jialiang Li, Zhengning Xu, Zongyang Ma, Shaobo Cui",
+    "year": 2026,
+    "venue": "arXiv",
+    "url": "https://arxiv.org/abs/2610.15562",
+    "pdfUrl": "https://arxiv.org/pdf/2610.15562.pdf",
+    "sourceCodeUrl": "https://github.com/SJTU-DeepDeltaLab/CausalCascade",
+    "folderId": "2c657fec-269c-4686-9926-71cecd167750",
+    "status": "reading",
+    "readDate": "2026-12-03",
+    "tags": [],
+    "summary": "该论文提出了CausalCascade基准，用于评估视频生成模型在因果连贯物理动态方面的能力。研究发现当前模型在事件恢复和因果实现之间存在差距，未来事件规范改善了事件恢复但物理实现有限，且对物理干预的选择性响应较弱。",
+    "notes": "",
+    "knowledgePoints": [
+      {
+        "term": "Global Affine Alignment (全局线性变换)",
+        "link": "",
+        "explanation": "一种整体性的时间对齐方式：假设生成视频和参考视频之间只存在统一的快慢差异（速率）和整体提前/滞后（偏移），于是把整条生成视频的时间轴做一次统一的拉伸或压缩 + 平移，让整体错位的运动重新对上参考时间。它只能校正\"全局一致\"的时间差异，无法处理局部的时间变化。"
+      },
+      {
+        "term": "DTW（动态时间规整）",
+        "link": "",
+        "explanation": "一种局部性的时间对齐方式：允许生成视频的时间轴在不同位置做不同程度的拉伸或压缩（同时保持事件先后顺序不变），从而把局部错位、重放、或某段快某段慢的运动重新对齐到参考时间。它比仿射对齐更灵活，能跟随局部的时间变化。"
+      }
+    ],
+    "updatedAt": "2026-12-03T14:44:54.285Z",
+    "illustrations": [],
+    "createdAt": "2026-12-03T14:44:54.285Z"
+  },
+  {
     "id": "4a75e155-00d6-44af-bea4-1ac2860bddf6",
     "title": "Tora3: Trajectory-Guided Audio-Video Generation with Physical Coherence",
     "authors": "Junchao Liao, Zhenghao Zhang, Xiangyu Meng, Litao Li, Ziying Zhang, Siyu Zhu, Long Qin, Weizhi Wang",
