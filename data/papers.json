@@ -4,16 +4,22 @@
     "title": "A PLAUSIBLE FUTURE IS NOT A CAUSAL FUTURE: CAN VIDEO MODELS GENERATE HOW THE WORLD UNFOLDS?",
     "authors": "Jialiang Li, Zhengning Xu, Zongyang Ma, Shaobo Cui",
     "year": 2026,
-    "venue": "arXiv",
+    "venue": "Technical Report",
     "url": "https://arxiv.org/abs/2610.15562",
     "pdfUrl": "https://arxiv.org/pdf/2610.15562.pdf",
     "sourceCodeUrl": "https://github.com/SJTU-DeepDeltaLab/CausalCascade",
     "folderId": "2c657fec-269c-4686-9926-71cecd167750",
-    "status": "reading",
+    "status": "finished",
     "readDate": "2026-12-03",
-    "tags": [],
+    "tags": [
+      "benchmark",
+      "AIGC",
+      "world model",
+      "physical evaluation",
+      "technical report"
+    ],
     "summary": "该论文提出了CausalCascade基准，用于评估视频生成模型在因果连贯物理动态方面的能力。研究发现当前模型在事件恢复和因果实现之间存在差距，未来事件规范改善了事件恢复但物理实现有限，且对物理干预的选择性响应较弱。",
-    "notes": "",
+    "notes": "省流：( Summarized by GPT )\nCausalCascade 是一个面向图像到视频（I2V）模型的 benchmark，核心问题是：模型能否从初始画面和文本条件出发，生成“触发—中间交互—最终结果”完整且连贯的物理因果过程，而不只是看起来合理的运动或结果。\n\n它构建了 50 个 Blender 物理场景，为参考视频标注事件及其直接因果依赖，并通过删除、移动、缩放物体和改变质量，构造 2,832 个反事实变体；其中实际反事实测评使用精选的 225 对场景。\n\n评估主要包括三个层面：\n\n1、 运动级：物理运动是否在正确的空间和时间发生？ Spatial IoU 检查运动区域是否正确，Strict ST-IoU 进一步要求运动在对应物理时刻发生，Weighted Spatial IoU 则考虑各位置出现运动的帧占比。这些指标衡量生成运动与参考演化的匹配程度。\n\n2、 事件级：事件及其因果关系是否正确实现？ 基于参考事件图构造诊断问答，从事件发生、因果路径、时间顺序、结果与终止、场景一致性五个维度评分。它不仅检查“多米诺有没有倒”，还检查“是否通过正确的接触依次倒下，以及完成后是否保持终态”。\n\n3、 反事实级：物理条件改变后，模型是否正确更新未来？ Effect 指标检查干预应当抑制或诱发的运动是否正确改变，Preserve 指标检查参考中共有的运动是否得到保留。例如，移走关键多米诺后，模型应停止相应的下游传播，而不是继续生成原来的倒塌过程。\n\n此外，benchmark 设置了仅描述状态、补充触发事件、描述完整事件链三种提示条件，用于考察告诉模型更多“应该发生什么”后，它能否更好地实现实际物理过程；并通过最早失败位置，区分场景或事件基础出了问题，还是后续因果传播、时间推进与终止出了问题。\n\n总体而言，它评估的不是单纯的视觉逼真度，而是模型能否持续维持一个稳定的物理世界，让事件沿正确的因果路径展开，并对物理干预作出选择性的响应。",
     "knowledgePoints": [
       {
         "term": "Global Affine Alignment (全局线性变换)",
@@ -26,8 +32,14 @@
         "explanation": "一种局部性的时间对齐方式：允许生成视频的时间轴在不同位置做不同程度的拉伸或压缩（同时保持事件先后顺序不变），从而把局部错位、重放、或某段快某段慢的运动重新对齐到参考时间。它比仿射对齐更灵活，能跟随局部的时间变化。"
       }
     ],
-    "updatedAt": "2026-12-03T14:44:54.285Z",
-    "illustrations": [],
+    "updatedAt": "2026-12-04T13:43:35.774Z",
+    "illustrations": [
+      {
+        "id": "f0ceccf5-0414-4202-9805-1edc599e7257",
+        "title": "Overview of CausalCascade",
+        "imagePath": "data/illustrations/11d1ca10-f4bf-461a-95a8-c5874e54eefb/f0ceccf5-0414-4202-9805-1edc599e7257.png"
+      }
+    ],
     "createdAt": "2026-12-03T14:44:54.285Z"
   },
   {
