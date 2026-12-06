@@ -304,15 +304,27 @@
     "url": "https://arxiv.org/abs/2510.01284",
     "pdfUrl": "https://arxiv.org/pdf/2510.01284.pdf",
     "sourceCodeUrl": "https://aaxwaz.github.io/Ovi",
-    "folderId": "2c657fec-269c-4686-9926-71cecd167750",
-    "status": "to-read",
-    "readDate": "",
-    "tags": [],
+    "folderId": "8d9c8d21-d261-463b-8a07-a0f4865902e3",
+    "status": "finished",
+    "readDate": "2026-12-06",
+    "tags": [
+      "audio",
+      "AIGC",
+      "cross-attention",
+      "multimodal",
+      "RoPE"
+    ],
     "summary": "本文提出了O VI模型，通过双DiT模块的块级跨模态融合，实现了音频和视频的统一生成过程，消除了对单独流水线或后处理对齐的需求。该方法在大量原始音频数据上训练音频塔，能够生成逼真的音效和富有情感的语音，并通过联合训练视频和音频塔实现精确的跨模态时间耦合和语义交换。",
-    "notes": "",
+    "notes": "省流：\n跟JavisDiT很像，只不过JavisDiT是通过一个Spatio-Temporal Prior Estimator去做的更加细粒度的Video-Audio Alignment，而本文采用的是RoPE做的对齐，没有分粗细粒度两轮对齐。除此之外，跟JavisDiT一样都是用的双塔结构（tip：JavisDiT++在JavisDiT的基础上完成了Audio和Video token的concatenation，与本文架构并不同）。",
     "knowledgePoints": [],
-    "updatedAt": "2026-10-28T14:17:24.197Z",
-    "illustrations": [],
+    "updatedAt": "2026-12-06T14:21:31.181Z",
+    "illustrations": [
+      {
+        "id": "931e3052-b288-4915-a1aa-32a2093cb417",
+        "title": "OVI architecture",
+        "imagePath": "data/illustrations/f0ff8deb-f4d5-4012-b71d-ac7e947f8875/931e3052-b288-4915-a1aa-32a2093cb417.png"
+      }
+    ],
     "createdAt": "2026-10-28T14:17:12.510Z"
   },
   {
