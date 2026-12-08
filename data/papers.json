@@ -1,5 +1,36 @@
 [
   {
+    "id": "3b3ea431-2dad-4015-a9e5-ca3e8c0633a9",
+    "title": "WanderBench: Can World Models Explore Dynamic Worlds from Video?",
+    "authors": "Jiheng Li, Jiale Wang, Yuhang Chen, Zai Wang, Guangyue Liu",
+    "year": 2026,
+    "venue": "Preprint",
+    "url": "https://arxiv.org/abs/2611.12557",
+    "pdfUrl": "https://arxiv.org/pdf/2611.12557.pdf",
+    "sourceCodeUrl": "",
+    "folderId": "2c657fec-269c-4686-9926-71cecd167750",
+    "status": "finished",
+    "readDate": "2026-12-08",
+    "tags": [
+      "benchmark",
+      "world model",
+      "interactive",
+      "AIGC"
+    ],
+    "summary": "该论文提出了WanderBench基准测试，用于评估视频条件世界模型在动态场景探索中的表现，包括保持源视频事件同步和场景一致性。作者还提出了WanderLand框架，通过训练自由的方法改进现有模型在长期探索和重访时的动态事件保真度。",
+    "notes": "省流: ( Summarized by GPT )\n          WanderBench（Chen 等, 2026）的核心是检验：世界模型能否让你“换个视角看同一件正在发生的事”，而不只是生成一段看起来合理的视频。它以源视频和相机控制指令为输入，要求模型改变观察视角时，仍保留原场景、人物以及事件的时间进程；离开再返回时，静态场景应保持一致，动态人物则应处于当前时刻的状态，而非重复过去的画面。\n          为此，它用 745 段视频、三个难度等级，以及六个维度下的 24 项指标，综合评估画质、相机控制、源世界保真、源动态保真、时空一致性和动态回访一致性。\n          核心发现是：画面好看不等于忠实重现世界——在更长、更困难的测试中，模型往往还能保持场景外观，却逐渐失去相机控制、事件同步和回访一致性。",
+    "knowledgePoints": [],
+    "updatedAt": "2026-12-08T14:49:57.743Z",
+    "illustrations": [
+      {
+        "id": "0da75fbb-556d-4778-9720-93c58daae1de",
+        "title": "Overview of WanderBench",
+        "imagePath": "data/illustrations/3b3ea431-2dad-4015-a9e5-ca3e8c0633a9/0da75fbb-556d-4778-9720-93c58daae1de.png"
+      }
+    ],
+    "createdAt": "2026-12-08T14:49:57.743Z"
+  },
+  {
     "id": "11d1ca10-f4bf-461a-95a8-c5874e54eefb",
     "title": "A PLAUSIBLE FUTURE IS NOT A CAUSAL FUTURE: CAN VIDEO MODELS GENERATE HOW THE WORLD UNFOLDS?",
     "authors": "Jialiang Li, Zhengning Xu, Zongyang Ma, Shaobo Cui",
