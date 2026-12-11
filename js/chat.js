@@ -168,7 +168,7 @@ function setChatStatus(message, type = '') {
 function syncChatApiSetupVisibility() {
   const setup = document.getElementById('chat-api-setup');
   if (!setup) return;
-  setup.classList.toggle('hidden', !!window.PaperAI?.getSiliconFlowApiKey());
+  setup.classList.toggle('hidden', !!window.PaperAI?.getDeepSeekApiKey());
 }
 
 function setChatInputEnabled(enabled) {
@@ -201,8 +201,16 @@ async function sendChatMessage(text) {
       ...chatHistory.slice(0, -1).map(m => ({ role: m.role, content: m.content })),
     ];
 
-    const reply = await window.PaperAI.streamSiliconFlowChat(messages, {
+    let answering = false;
+    const reply = await window.PaperAI.streamDeepSeekChat(messages, {
+      onThinking() {
+        if (!answering) setChatStatus('思考中…');
+      },
       onDelta(fullText) {
+        if (!answering) {
+          answering = true;
+          setChatStatus('生成中…');
+        }
         chatHistory[assistantIndex].content = fullText;
         updateAssistantMessage(assistantIndex);
       },
@@ -228,14 +236,14 @@ function clearChatHistory() {
 }
 
 function onChatViewOpen() {
-  window.PaperAI?.loadSiliconFlowSettingsIntoForm();
+  window.PaperAI?.loadDeepSeekSettingsIntoForm();
   syncChatApiSetupVisibility();
   renderChatMessages();
   document.getElementById('chat-input')?.focus();
 }
 
 function initChat() {
-  window.PaperAI?.loadSiliconFlowSettingsIntoForm();
+  window.PaperAI?.loadDeepSeekSettingsIntoForm();
   syncChatApiSetupVisibility();
   renderChatMessages();
 
@@ -262,8 +270,8 @@ function initChat() {
       setChatStatus('请输入 API Key', 'error');
       return;
     }
-    window.PaperAI.saveSiliconFlowSettings(key);
-    window.PaperAI.loadSiliconFlowSettingsIntoForm();
+    window.PaperAI.saveDeepSeekSettings(key);
+    window.PaperAI.loadDeepSeekSettingsIntoForm();
     syncChatApiSetupVisibility();
     setChatStatus('API Key 已保存', 'success');
   });

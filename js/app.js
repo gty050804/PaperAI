@@ -115,7 +115,7 @@ function saveGithubToken(token) {
 }
 
 function loadAdminSettingsIntoForm() {
-  window.PaperAI?.loadSiliconFlowSettingsIntoForm();
+  window.PaperAI?.loadDeepSeekSettingsIntoForm();
   const tokenEl = document.getElementById('github-token');
   if (tokenEl) tokenEl.value = getGithubToken();
 }
@@ -1458,7 +1458,7 @@ async function handleAiExtract() {
     const file = await getPdfFileForExtract();
     if (!file) throw new Error('请先上传 PDF');
 
-    if (!window.PaperAI.getSiliconFlowApiKey()) {
+    if (!window.PaperAI.getDeepSeekApiKey()) {
       setAiExtractStatus('未配置 API Key，请手动填写或前往 AI 设置', 'error');
       return false;
     }
@@ -1495,11 +1495,12 @@ async function handlePdfUpload(file) {
 
 function saveAdminSettings() {
   if (!requireAdmin()) return;
-  const apiKey = document.getElementById('sf-api-key').value.trim();
-  const model = document.getElementById('sf-model').value.trim();
-  const chatModel = document.getElementById('sf-chat-model').value.trim();
+  const apiKey = document.getElementById('ds-api-key').value.trim();
+  const model = document.getElementById('ds-model').value.trim();
+  const chatModel = document.getElementById('ds-chat-model').value.trim();
   const githubToken = document.getElementById('github-token').value.trim();
-  window.PaperAI.saveSiliconFlowSettings(apiKey, model || undefined, chatModel || undefined);
+  window.PaperAI.saveDeepSeekSettings(apiKey, model, chatModel);
+  window.PaperAI.loadDeepSeekSettingsIntoForm();
   window.PaperAIChat?.syncApiSetup?.();
   saveGithubToken(githubToken);
   alert('设置已保存');
@@ -2420,7 +2421,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     addIllustrationRow({}, editingId || document.getElementById('paper-id').value || null);
   });
   document.getElementById('btn-explain-knowledge-points')?.addEventListener('click', explainAllKnowledgePointsInForm);
-  document.getElementById('btn-save-sf-settings').addEventListener('click', saveAdminSettings);
+  document.getElementById('btn-save-ai-settings').addEventListener('click', saveAdminSettings);
   document.getElementById('btn-cancel').addEventListener('click', () => {
     resetForm();
     switchView('list');

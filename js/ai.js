@@ -1,51 +1,50 @@
-const SF_KEY_STORAGE = 'paperai-siliconflow-key';
-const SF_MODEL_STORAGE = 'paperai-siliconflow-model';
-const SF_CHAT_MODEL_STORAGE = 'paperai-siliconflow-chat-model';
+const DS_KEY_STORAGE = 'paperai-deepseek-key';
+const DS_MODEL_STORAGE = 'paperai-deepseek-pdf-model';
+const DS_CHAT_MODEL_STORAGE = 'paperai-deepseek-chat-model';
+const DS_DEFAULT_MODEL = 'deepseek-v4-pro';
 
-function getSiliconFlowConfig() {
-  const cfg = window.PaperAIConfig?.siliconflow || {};
-  return {
-    baseUrl: (cfg.baseUrl || 'https://api.siliconflow.cn/v1').replace(/\/$/, ''),
-    model: localStorage.getItem(SF_MODEL_STORAGE) || cfg.model || 'deepseek-ai/DeepSeek-V3',
-  };
+function getDeepSeekBaseUrl() {
+  const cfg = window.PaperAIConfig?.deepseek || {};
+  return (cfg.baseUrl || 'https://api.deepseek.com').replace(/\/$/, '');
 }
 
-function getSiliconFlowChatConfig() {
-  const cfg = window.PaperAIConfig?.siliconflow || {};
-  return {
-    baseUrl: (cfg.baseUrl || 'https://api.siliconflow.cn/v1').replace(/\/$/, ''),
-    model: localStorage.getItem(SF_CHAT_MODEL_STORAGE)
-      || cfg.chatModel
-      || 'Qwen/Qwen2.5-72B-Instruct',
-  };
+function getDeepSeekModel() {
+  const cfg = window.PaperAIConfig?.deepseek || {};
+  return localStorage.getItem(DS_MODEL_STORAGE) || cfg.model || DS_DEFAULT_MODEL;
 }
 
-function getSiliconFlowApiKey() {
-  return localStorage.getItem(SF_KEY_STORAGE) || '';
+function getDeepSeekChatModel() {
+  const cfg = window.PaperAIConfig?.deepseek || {};
+  return localStorage.getItem(DS_CHAT_MODEL_STORAGE) || cfg.chatModel || DS_DEFAULT_MODEL;
 }
 
-function saveSiliconFlowSettings(apiKey, model, chatModel) {
-  if (apiKey) localStorage.setItem(SF_KEY_STORAGE, apiKey);
-  else localStorage.removeItem(SF_KEY_STORAGE);
-
-  if (model) localStorage.setItem(SF_MODEL_STORAGE, model);
-  else if (model === '') localStorage.removeItem(SF_MODEL_STORAGE);
-
-  if (chatModel) localStorage.setItem(SF_CHAT_MODEL_STORAGE, chatModel);
-  else if (chatModel === '') localStorage.removeItem(SF_CHAT_MODEL_STORAGE);
+function getDeepSeekApiKey() {
+  return localStorage.getItem(DS_KEY_STORAGE) || '';
 }
 
-function loadSiliconFlowSettingsIntoForm() {
-  const keyEl = document.getElementById('sf-api-key');
-  const modelEl = document.getElementById('sf-model');
-  const chatModelEl = document.getElementById('sf-chat-model');
+function setOrClearStorage(key, value) {
+  if (value) localStorage.setItem(key, value);
+  else localStorage.removeItem(key);
+}
+
+/** Empty model fields clear the override so the default model applies. */
+function saveDeepSeekSettings(apiKey, model, chatModel) {
+  setOrClearStorage(DS_KEY_STORAGE, apiKey);
+  if (model !== undefined) setOrClearStorage(DS_MODEL_STORAGE, model);
+  if (chatModel !== undefined) setOrClearStorage(DS_CHAT_MODEL_STORAGE, chatModel);
+}
+
+function loadDeepSeekSettingsIntoForm() {
+  const keyEl = document.getElementById('ds-api-key');
+  const modelEl = document.getElementById('ds-model');
+  const chatModelEl = document.getElementById('ds-chat-model');
   const chatKeyEl = document.getElementById('chat-api-key-input');
 
-  const apiKey = getSiliconFlowApiKey();
+  const apiKey = getDeepSeekApiKey();
   if (keyEl) keyEl.value = apiKey;
   if (chatKeyEl) chatKeyEl.value = apiKey;
-  if (modelEl) modelEl.value = getSiliconFlowConfig().model;
-  if (chatModelEl) chatModelEl.value = getSiliconFlowChatConfig().model;
+  if (modelEl) modelEl.value = getDeepSeekModel();
+  if (chatModelEl) chatModelEl.value = getDeepSeekChatModel();
 }
 
 function ensurePdfJsReady() {
@@ -89,112 +88,57 @@ function parseJsonFromLLM(content) {
   }
 }
 
-async function callSiliconFlow(messages, options = {}) {
-  const apiKey = getSiliconFlowApiKey();
-  if (!apiKey) throw new Error('请先在「统计 → 站主设置」中配置硅基流动 API Key');
-
-  const { baseUrl, model } = getSiliconFlowConfig();
-  const maxTokens = options.maxTokens ?? 1200;
+async function postDeepSeekCompletion(body) {
+  const apiKey = getDeepSeekApiKey();
+  if (!apiKey) throw new Error('请先在「统计 → 站主设置」或 AI 问答页配置 DeepSeek API Key');
 
   let res;
   try {
-    res = await fetch(`${baseUrl}/chat/completions`, {
+    res = await fetch(`${getDeepSeekBaseUrl()}/chat/completions`, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({
-        model,
-        messages,
-        stream: false,
-        max_tokens: maxTokens,
-        temperature: options.temperature ?? 0.1,
-        response_format: { type: 'json_object' },
-      }),
+      body: JSON.stringify(body),
     });
   } catch {
-    throw new Error('无法连接硅基流动 API，请检查网络或 API 地址');
+    throw new Error('无法连接 DeepSeek API，请检查网络或 API 地址');
   }
+
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error(data.error?.message || data.message || `API 错误 (${res.status})`);
+  }
+  return res;
+}
+
+/** Structured JSON tasks: thinking disabled so temperature applies and replies stay fast. */
+async function callDeepSeekJson(messages, options = {}) {
+  const res = await postDeepSeekCompletion({
+    model: getDeepSeekModel(),
+    messages,
+    stream: false,
+    max_tokens: options.maxTokens ?? 1200,
+    temperature: options.temperature ?? 0.1,
+    thinking: { type: 'disabled' },
+    response_format: { type: 'json_object' },
+  });
 
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error(data.message || data.error?.message || `API 错误 (${res.status})`);
-  }
-
   const content = data.choices?.[0]?.message?.content;
   if (!content) throw new Error('API 未返回有效内容');
   return content;
 }
 
-async function callSiliconFlowChat(messages, options = {}) {
-  const apiKey = getSiliconFlowApiKey();
-  if (!apiKey) throw new Error('请先在「统计 → 站主设置」或 AI 问答页配置硅基流动 API Key');
-
-  const { baseUrl, model } = getSiliconFlowChatConfig();
-  const maxTokens = options.maxTokens ?? 4096;
-
-  let res;
-  try {
-    res = await fetch(`${baseUrl}/chat/completions`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model,
-        messages,
-        stream: false,
-        max_tokens: maxTokens,
-        temperature: options.temperature ?? 0.35,
-      }),
-    });
-  } catch {
-    throw new Error('无法连接硅基流动 API，请检查网络或 API 地址');
-  }
-
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error(data.message || data.error?.message || `API 错误 (${res.status})`);
-  }
-
-  const content = data.choices?.[0]?.message?.content;
-  if (!content) throw new Error('API 未返回有效内容');
-  return content.trim();
-}
-
-async function streamSiliconFlowChat(messages, options = {}) {
-  const apiKey = getSiliconFlowApiKey();
-  if (!apiKey) throw new Error('请先在「统计 → 站主设置」或 AI 问答页配置硅基流动 API Key');
-
-  const { baseUrl, model } = getSiliconFlowChatConfig();
-  const maxTokens = options.maxTokens ?? 4096;
-
-  let res;
-  try {
-    res = await fetch(`${baseUrl}/chat/completions`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model,
-        messages,
-        stream: true,
-        max_tokens: maxTokens,
-        temperature: options.temperature ?? 0.35,
-      }),
-    });
-  } catch {
-    throw new Error('无法连接硅基流动 API，请检查网络或 API 地址');
-  }
-
-  if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
-    throw new Error(data.message || data.error?.message || `API 错误 (${res.status})`);
-  }
+/** Chat keeps thinking mode on; reasoning arrives via delta.reasoning_content before the answer. */
+async function streamDeepSeekChat(messages, options = {}) {
+  const res = await postDeepSeekCompletion({
+    model: getDeepSeekChatModel(),
+    messages,
+    stream: true,
+    max_tokens: options.maxTokens ?? 8192,
+  });
 
   if (!res.body) throw new Error('API 未返回流式数据');
 
@@ -224,7 +168,12 @@ async function streamSiliconFlowChat(messages, options = {}) {
         continue;
       }
 
-      const delta = parsed.choices?.[0]?.delta?.content;
+      const choiceDelta = parsed.choices?.[0]?.delta || {};
+      if (choiceDelta.reasoning_content) {
+        options.onThinking?.();
+        continue;
+      }
+      const delta = choiceDelta.content;
       if (!delta) continue;
       fullText += delta;
       options.onDelta?.(fullText, delta);
@@ -256,7 +205,7 @@ ${context.summary ? `论文摘要：${context.summary}` : ''}
 - items 数组顺序与名词列表一致，term 字段与输入名词对应
 - 只返回 JSON，不要 markdown`;
 
-  const content = await callSiliconFlow([
+  const content = await callDeepSeekJson([
     { role: 'system', content: '你是学术科普助手，用中文解释术语，只输出合法 JSON。' },
     { role: 'user', content: prompt },
   ], { maxTokens: Math.min(4000, 400 * termList.length + 400) });
@@ -298,7 +247,7 @@ async function extractPaperMetadataFromPdf(file) {
 PDF 文本：
 ${pdfText}`;
 
-  const content = await callSiliconFlow([
+  const content = await callDeepSeekJson([
     { role: 'system', content: '你是学术论文元数据提取助手，只输出合法 JSON。' },
     { role: 'user', content: prompt },
   ]);
@@ -316,11 +265,10 @@ ${pdfText}`;
 }
 
 window.PaperAI = {
-  getSiliconFlowApiKey,
-  saveSiliconFlowSettings,
-  loadSiliconFlowSettingsIntoForm,
-  callSiliconFlowChat,
-  streamSiliconFlowChat,
+  getDeepSeekApiKey,
+  saveDeepSeekSettings,
+  loadDeepSeekSettingsIntoForm,
+  streamDeepSeekChat,
   extractPaperMetadataFromPdf,
   explainKnowledgeTerms,
 };

@@ -268,7 +268,7 @@
         </div>
 
         <div id="chat-api-setup" class="chat-api-setup">
-          <p class="chat-api-setup-title">首次使用请配置硅基流动 API Key（与站主设置共用，仅保存在本浏览器）</p>
+          <p class="chat-api-setup-title">首次使用请配置 DeepSeek API Key（与站主设置共用，仅保存在本浏览器）</p>
           <div class="chat-api-setup-row">
             <input type="password" id="chat-api-key-input" placeholder="sk-..." autocomplete="off">
             <button type="button" class="btn btn-secondary btn-sm" id="btn-chat-save-key">保存 Key</button>
@@ -319,22 +319,22 @@
         <h3>站主设置</h3>
         <div class="settings-form">
           <div class="form-group">
-            <label for="sf-api-key">硅基流动 API Key</label>
-            <input type="password" id="sf-api-key" placeholder="sk-..." autocomplete="off">
+            <label for="ds-api-key">DeepSeek API Key</label>
+            <input type="password" id="ds-api-key" placeholder="sk-..." autocomplete="off">
           </div>
           <div class="form-group">
-            <label for="sf-model">文本模型（PDF 识别）</label>
-            <input type="text" id="sf-model" placeholder="deepseek-ai/DeepSeek-V3">
+            <label for="ds-model">文本模型（PDF 识别 / 知识点解释）</label>
+            <input type="text" id="ds-model" placeholder="deepseek-v4-pro">
           </div>
           <div class="form-group">
-            <label for="sf-chat-model">AI 问答模型</label>
-            <input type="text" id="sf-chat-model" placeholder="Qwen/Qwen2.5-72B-Instruct">
+            <label for="ds-chat-model">AI 问答模型</label>
+            <input type="text" id="ds-chat-model" placeholder="deepseek-v4-pro">
           </div>
           <div class="form-group">
             <label for="github-token">GitHub Token</label>
             <input type="password" id="github-token" placeholder="ghp_..." autocomplete="off">
           </div>
-          <button type="button" class="btn btn-secondary" id="btn-save-sf-settings">保存设置</button>
+          <button type="button" class="btn btn-secondary" id="btn-save-ai-settings">保存设置</button>
         </div>
         <p class="hint">API Key 与 GitHub Token 保存在浏览器本地，不会上传到 GitHub 仓库。</p>
       </div>
@@ -403,12 +403,12 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script src="js/config.js?v=27"></script>
+  <script src="js/config.js?v=28"></script>
   <script src="js/pdf-store.js?v=14"></script>
   <script src="js/illustration-store.js?v=25"></script>
-  <script src="js/ai.js?v=16"></script>
+  <script src="js/ai.js?v=17"></script>
   <script src="js/export-image.js?v=5"></script>
-  <script src="js/chat.js?v=4"></script>
-  <script src="js/app.js?v=52"></script>
+  <script src="js/chat.js?v=5"></script>
+  <script src="js/app.js?v=53"></script>
 </body>
 </html>

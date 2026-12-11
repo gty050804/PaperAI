@@ -12,9 +12,9 @@ window.PaperAIConfig = {
     illustrationsPath: 'data/illustrations',
   },
 
-  siliconflow: {
-    baseUrl: 'https://api.siliconflow.cn/v1',
-    model: 'deepseek-ai/DeepSeek-V3',
-    chatModel: 'Qwen/Qwen2.5-72B-Instruct',
+  deepseek: {
+    baseUrl: 'https://api.deepseek.com',
+    model: 'deepseek-v4-pro',
+    chatModel: 'deepseek-v4-pro',
   },
 };
