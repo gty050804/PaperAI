@@ -1,5 +1,50 @@
 [
   {
+    "id": "ff57a236-3943-46d3-b36b-17bf7cc4e1a0",
+    "title": "Can It Actually Work? Synthesizing Functional CAD Mechanisms",
+    "authors": "Wenqian Zhang, Yangyi Huang, Zigeng Xu, Weiyang Liu, Zhen Liu",
+    "year": 2026,
+    "venue": "Technical Report",
+    "url": "https://thegenlab.ai/funcad/assets/paper.pdf?v=20261011",
+    "pdfUrl": "https://thegenlab.ai/funcad/assets/paper.pdf?v=20261011",
+    "sourceCodeUrl": "https://github.com/thegenlab/fun-CAD-harness",
+    "folderId": "8d9c8d21-d261-463b-8a07-a0f4865902e3",
+    "status": "finished",
+    "readDate": "2026-12-11",
+    "tags": [
+      "benchmark",
+      "CAD",
+      "AIGC",
+      "agents",
+      "harness",
+      "mechanical engineering",
+      "LLM",
+      "technical report"
+    ],
+    "summary": "本文研究功能性CAD设计，提出FunCAD-Harness框架，将抽象需求转化为候选机制特定的物理测试，并利用仿真反馈指导设计迭代。同时引入FunCADBench基准，涵盖46个机制家族，评估前沿LLM代理在功能性机械设计中的表现。实验表明，该方法能显著提高功能成功率，并揭示视觉检查无法发现的机械故障。",
+    "notes": "省流：\n搭建了一个 agent，把用户请求拆解为功能需求与固定约束，再用 FunCAD-Harness 将抽象需求绑定为候选特定的物理测试；agent 自检后把机构放入物理仿真测试，将结构化诊断反馈回传给 agent 修订。其中必需功能与固定约束不可更改，只有任务允许的操作/性能参数可在记录原始值、新值与理由的前提下，在允许范围内调节以满足用户要求。",
+    "knowledgePoints": [],
+    "updatedAt": "2026-12-11T14:30:01.938Z",
+    "illustrations": [
+      {
+        "id": "eb9fd5c8-bb59-4997-9c27-dec34bee58f2",
+        "title": "Functional CAD design from user request to physical prototype.",
+        "imagePath": "data/illustrations/ff57a236-3943-46d3-b36b-17bf7cc4e1a0/eb9fd5c8-bb59-4997-9c27-dec34bee58f2.png"
+      },
+      {
+        "id": "a4f0ebd8-b881-4ce2-8467-a9a2964d1206",
+        "title": "Taxonomy with representative mechanisms.",
+        "imagePath": "data/illustrations/ff57a236-3943-46d3-b36b-17bf7cc4e1a0/a4f0ebd8-b881-4ce2-8467-a9a2964d1206.png"
+      },
+      {
+        "id": "4c00a9b4-30d5-452d-93e4-d9cce17fe68c",
+        "title": "Overview of FunCAD-Harness",
+        "imagePath": "data/illustrations/ff57a236-3943-46d3-b36b-17bf7cc4e1a0/4c00a9b4-30d5-452d-93e4-d9cce17fe68c.png"
+      }
+    ],
+    "createdAt": "2026-12-11T14:30:01.939Z"
+  },
+  {
     "id": "3b3ea431-2dad-4015-a9e5-ca3e8c0633a9",
     "title": "WanderBench: Can World Models Explore Dynamic Worlds from Video?",
     "authors": "Jiheng Li, Jiale Wang, Yuhang Chen, Zai Wang, Guangyue Liu",
