@@ -1,5 +1,61 @@
 [
   {
+    "id": "276572e0-fd32-49d0-93e3-a9a60d5fd5ee",
+    "title": "WorldScape 3.0: Reality-Grounded Agentic World Models for Open-Ended Interaction",
+    "authors": "Jianjie Fang, Xin Zhang, Peizhi Tang, Zhiheng Zheng, Zhaolu Wang, Ziyou Wang, Liangwei Qin, Lizhi Sun, Rongze Tang, Yuhao Shi, Jiacheng Xu, Xuyuan Liu, Honglin Zhang, Hongjin Chen, Haisheng Su, Chen Gao, Xinlei Chen, Wei Wu, Yong Li",
+    "year": 2026,
+    "venue": "arXiv preprint",
+    "url": "https://arxiv.org/abs/2612.15307",
+    "pdfUrl": "https://arxiv.org/pdf/2612.15307.pdf",
+    "sourceCodeUrl": "",
+    "folderId": "2c657fec-269c-4686-9926-71cecd167750",
+    "status": "finished",
+    "readDate": "2026-12-18",
+    "tags": [
+      "world model",
+      "code world model",
+      "agent",
+      "multi-agent",
+      "rendering",
+      "diffusion model",
+      "interactive",
+      "3DGS",
+      "stylization"
+    ],
+    "summary": "WorldScape 3.0 提出了一个基于可执行、版本化白盒场景中间表示的现实锚定智能世界建模框架，支持从单张照片、视频或自然语言等开放式输入构建可交互的3D世界。该框架集成了多源数据引擎、实时因果神经渲染和分层多智能体记忆，实现了超过30 FPS的实时逼真合成和持续编辑。",
+    "notes": "省流：( Summarized by GPT )\n\n- 核心架构：WorldScape 3.0（Fang 等，2026）将世界结构、物理运行与视觉生成解耦。多模态 LLM agent 构建并修正场景，版本化 Scene IR 保存几何、碰撞、关节和规则，物理引擎推进状态，神经渲染器生成画面，支持在线编辑与持续扩展。 \n\n- 多源数据管线：整合 UE 同步采集、真实视频白模重建和开放域视频几何估计，通过质量过滤、几何对齐和结构化标注，构建渲染训练所需的配对数据。\n\n- 实时神经渲染：训练深度与法线条件下的渲染模型，通过因果适配、少步蒸馏和自适应 KV 缓存降低生成开销，支持连续视频输出。\n\n- 多人一致性交互：所有玩家共享一套权威物理模拟，各自独立渲染视角，并检索共享结构化记忆中的实体身份、材质和参考图，协调跨视角外观。\n\n整体贡献在于打通“数据构建—世界建模—物理交互—实时渲染”的完整流程；论文主要通过定性案例展示系统能力。",
+    "knowledgePoints": [],
+    "updatedAt": "2026-12-18T13:34:21.366Z",
+    "illustrations": [
+      {
+        "id": "1de5d163-b829-4340-93bd-84c28ad6809e",
+        "title": "Architecture of WorldScape 3.0",
+        "imagePath": "data/illustrations/276572e0-fd32-49d0-93e3-a9a60d5fd5ee/1de5d163-b829-4340-93bd-84c28ad6809e.png"
+      },
+      {
+        "id": "8b8c9dc4-a28c-417a-81e3-0c47325d2cac",
+        "title": "Overview of the WorldScape 3.0 Agentic World Model and Interactive Inference Pipeline",
+        "imagePath": "data/illustrations/276572e0-fd32-49d0-93e3-a9a60d5fd5ee/8b8c9dc4-a28c-417a-81e3-0c47325d2cac.png"
+      },
+      {
+        "id": "7907830f-67da-4646-8a34-6b899225ae6e",
+        "title": "Training and sampling with the 5B Render World Model",
+        "imagePath": "data/illustrations/276572e0-fd32-49d0-93e3-a9a60d5fd5ee/7907830f-67da-4646-8a34-6b899225ae6e.png"
+      },
+      {
+        "id": "59162bd3-f6de-4019-9bc9-271b0c841c09",
+        "title": "End-to-end pipeline from Coding white-box proxies to real-time multi-agent online interaction",
+        "imagePath": "data/illustrations/276572e0-fd32-49d0-93e3-a9a60d5fd5ee/59162bd3-f6de-4019-9bc9-271b0c841c09.png"
+      },
+      {
+        "id": "2d1b2fbd-21d4-4123-9f3b-150fb59f0423",
+        "title": "Coarse-to-fine inverted pyramid memory hierarchy aligned with its structured JSON representation",
+        "imagePath": "data/illustrations/276572e0-fd32-49d0-93e3-a9a60d5fd5ee/2d1b2fbd-21d4-4123-9f3b-150fb59f0423.png"
+      }
+    ],
+    "createdAt": "2026-12-18T13:34:21.367Z"
+  },
+  {
     "id": "ff57a236-3943-46d3-b36b-17bf7cc4e1a0",
     "title": "Can It Actually Work? Synthesizing Functional CAD Mechanisms",
     "authors": "Wenqian Zhang, Yangyi Huang, Zigeng Xu, Weiyang Liu, Zhen Liu",
