@@ -1,5 +1,37 @@
 [
   {
+    "id": "4e475621-892a-47b9-a223-6d1debcd40ca",
+    "title": "Benchmarking Single-Factor Physical Video-to-Audio Generation",
+    "authors": "Tingle Li, Siddharth Gururani, Kevin J. Shih, Gantavya Bhatt, Sang-gil Lee, Zhifeng Kong, Arushi Goel, Gopala Anumanchipalli, Ming-Yu Liu",
+    "year": 2026,
+    "venue": "CVPR",
+    "url": "https://research.nvidia.com/labs/cosmos-lab/flatsounds/",
+    "pdfUrl": null,
+    "sourceCodeUrl": "",
+    "folderId": "2c657fec-269c-4686-9926-71cecd167750",
+    "status": "finished",
+    "readDate": "2026-12-20",
+    "tags": [
+      "JAVG",
+      "audio",
+      "AIGC",
+      "benchmark",
+      "CVPR"
+    ],
+    "summary": "本文提出了FlatSounds基准，通过受控反事实对和单视频模式测试来审计视频到音频生成模型的物理推理能力。评估发现现有模型更依赖文本描述而非视觉流来推断物理和语义，导致时间对齐性能下降。该基准揭示了当前视频编码器在视觉物理理解方面的不足，并强调需要直接从像素学习物理过程。",
+    "notes": "省流：\n通过单因素反事实视频对和单视频规律测试，评估视频生成音频的物理正确性与时间同步。",
+    "knowledgePoints": [],
+    "updatedAt": "2026-12-20T13:39:32.322Z",
+    "illustrations": [
+      {
+        "id": "b7c771ed-5428-499b-b1d7-341c54bcf929",
+        "title": "FlatSounds for video-to-audio physical benchmark",
+        "imagePath": "data/illustrations/4e475621-892a-47b9-a223-6d1debcd40ca/b7c771ed-5428-499b-b1d7-341c54bcf929.png"
+      }
+    ],
+    "createdAt": "2026-12-20T13:39:32.322Z"
+  },
+  {
     "id": "276572e0-fd32-49d0-93e3-a9a60d5fd5ee",
     "title": "WorldScape 3.0: Reality-Grounded Agentic World Models for Open-Ended Interaction",
     "authors": "Jianjie Fang, Xin Zhang, Peizhi Tang, Zhiheng Zheng, Zhaolu Wang, Ziyou Wang, Liangwei Qin, Lizhi Sun, Rongze Tang, Yuhao Shi, Jiacheng Xu, Xuyuan Liu, Honglin Zhang, Hongjin Chen, Haisheng Su, Chen Gao, Xinlei Chen, Wei Wu, Yong Li",
